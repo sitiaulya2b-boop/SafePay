@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safepay</title>
+<meta name="claude:search" content="Safepay adalah website untuk memeriksa risiko penipuan sebelum transfer. Pengguna mengisi data transaksi dan isi chat penjual, lalu melihat tingkat risiko, alasan, dan saran. Tampilannya biru teal, sage, dan beige.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><button class="logo" data-go="home">Safepay</button><button data-go="form">Periksa Transaksi</button></nav>
+
+<section id="home">
+<div id="hero"></div>
+<div class="cards">
+<div class="card"><h2>1. Isi data</h2><p>Nominal, screenshot, dan isi chat.</p></div>
+<div class="card"><h2>2. Analisis</h2><p>Isi chat dicocokkan dengan tanda penipuan.</p></div>
+<div class="card"><h2>3. Hasil</h2><p>Tingkat risiko, alasan, dan saran.</p></div>
+</div>
+</section>
+
+<section id="form" class="box in" hidden>
+<h1>Periksa transaksi</h1>
+<form id="f" novalidate>
+<label for="url">Tautan / URL toko (opsional)</label><input id="url" type="url" placeholder="https://contoh.com/produk">
+<p>Untuk memeriksa tautan saja, isi kolom ini lalu klik Analisis.</p>
+<label for="nama">Nama penjual</label><input id="nama">
+<label for="nominal">Nominal transfer (Rp)</label><input id="nominal" inputmode="numeric">
+<label for="shot">Screenshot percakapan</label><input id="shot" type="file" accept="image/*">
+<label for="chat">Isi chat (opsional, jika OCR keliru)</label><textarea id="chat" rows="5" placeholder="Contoh: Transfer sekarang ya kak, stok tinggal satu"></textarea>
+<p>Kosongkan kolom ini agar teks dibaca dari screenshot. OCR butuh internet.</p>
+<p><b>Ciri toko Instagram/WhatsApp (centang yang sesuai)</b></p><label style="font-weight:400"><input type="checkbox" class="flag" style="width:auto"> Harga jauh di bawah harga pasar</label><label style="font-weight:400"><input type="checkbox" class="flag" style="width:auto"> Akun toko baru atau pernah ganti nama</label><label style="font-weight:400"><input type="checkbox" class="flag" style="width:auto"> Komentar dibatasi atau dimatikan</label><label style="font-weight:400"><input type="checkbox" class="flag" style="width:auto"> Tidak ada ulasan pembeli yang bisa dicek</label>
+<button class="main">Analisis transaksi</button>
+</form>
+</section>
+
+<section id="load" class="box" hidden role="status"><div class="spin"></div><p id="stage" style="text-align:center"></p></section>
+
+<section id="out" class="box" hidden>
+<div id="result" class="in"><h1 id="title"></h1><p id="desc"></p></div>
+<div class="in" style="animation-delay:.35s"><h2>Alasan</h2><ul id="why"></ul></div>
+<div class="in" style="animation-delay:.7s"><h2>Rekomendasi</h2><p id="todo"></p></div>
+<details><summary>Teks yang dianalisis</summary><p id="read" style="white-space:pre-wrap"></p></details><br>
+<button class="main" data-go="form">Periksa transaksi lain</button> <button data-go="home">Selesai</button>
+</section>
+
+<div id="toast" class="in" role="alert" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+<script src="hero.js"></script>
+
+</body>
+</html>
